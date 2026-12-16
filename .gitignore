@@ -1,0 +1,36 @@
+# Frontend - Next.js
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Backend - Spring Boot
+target/
+build/
+*.class
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Spring Boot credentials
+application.properties
+application.yml
+application.yaml
+application-*.properties
+application-*.yml
+application-*.yaml
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db

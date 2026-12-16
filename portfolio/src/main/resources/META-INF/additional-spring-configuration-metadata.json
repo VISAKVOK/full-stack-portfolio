@@ -1,0 +1,28 @@
+{
+  "properties": [
+    {
+      "name": "cloudflare.r2.endpoint",
+      "type": "java.lang.String",
+      "description": "Description for cloudflare.r2.endpoint."
+    },
+    {
+      "name": "cloudflare.r2.access-key",
+      "type": "java.lang.String",
+      "description": "Description for cloudflare.r2.access-key."
+    },
+    {
+      "name": "cloudflare.r2.secret-key",
+      "type": "java.lang.String",
+      "description": "Description for cloudflare.r2.secret-key."
+    },
+    {
+      "name": "cloudflare.r2.bucket",
+      "type": "java.lang.String",
+      "description": "Description for cloudflare.r2.bucket."
+    },
+    {
+      "name": "cloudflare.r2.public-url",
+      "type": "java.lang.String",
+      "description": "Description for cloudflare.r2.public-url."
+    }
+  ] }
