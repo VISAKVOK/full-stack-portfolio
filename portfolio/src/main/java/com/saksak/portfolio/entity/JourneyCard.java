@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "jouney-card")
 @NoArgsConstructor
@@ -20,5 +22,6 @@ public class JourneyCard {
     private Long id;
     private String name;
     private String description;
+    private String date;
 
 }

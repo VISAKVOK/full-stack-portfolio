@@ -20,7 +20,6 @@ public class SocialLink {
     private Long socialId;
     private String socialName;
     private String url;
-    // for telegram username
-    private String displayText;
+    private String iconName;
 
 }

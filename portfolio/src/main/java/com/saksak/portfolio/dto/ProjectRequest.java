@@ -5,11 +5,9 @@ import java.util.List;
 public record ProjectRequest(
 
         String imageURL,
-        String typesOfProject,
         String projectName,
         String description,
         List<String> teachStack,
-        String githubURL,
-        String liveDemo
+        String githubURL
 ) {
 }

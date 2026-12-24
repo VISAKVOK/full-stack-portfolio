@@ -2,9 +2,9 @@ import AboutMeCard from "../cards/AboutMeCard";
 
 export default function AboutMe() {
   return (
-    <div className=" scroll-mt-16 py-16 page-container">
+    <div className=" scroll-mt-16 py-24 page-container1">
         
-        <h2 className="text-3xl mb-7 text-center">AboutMe</h2>
+        <h2 className="text-3xl mb-16 text-center">AboutMe</h2>
 
         <section className="grid lg:grid-cols-12 grid-cols-1 gap-10 items-center" >
 

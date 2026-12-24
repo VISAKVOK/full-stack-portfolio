@@ -1,54 +1,109 @@
 "use client"
 
-import { useState } from "react";
 import Button from "../button/Button";
-import { Download } from 'lucide-react';
+import { Download } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+const navLinks = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Journey", href: "#journey" },
+  { name: "Education", href: "#education" },
+  { name: "Contact", href: "#contact" },
+];
 
 export default function Navbar() {
 
-    const [active, setActive] = useState("home");
+  const [active, setActive] = useState("#home");
 
-    const navItems = [
-        "Home",
-        "About",
-        "Skills",
-        "Projects",
-        "Journey",
-        "Educations",
-        "Contacts",
-    ]
+    useEffect(() => {
+        const handleScroll = () => {
+
+            let current = "#home";
+
+            navLinks.forEach((item) => {
+                const section = document.getElementById(
+                    item.href.substring(1)
+                );
+
+                if (section) {
+                    const sectionTop =
+                        section.getBoundingClientRect().top;
+
+                    if (sectionTop <= 150) {
+                        current = item.href;
+                    }
+                }
+            });
+
+            if (
+                window.innerHeight + window.scrollY >=
+                document.documentElement.scrollHeight - 2
+            ) {
+                current = "#contact";
+            }
+
+            setActive(current);
+        };
+
+        handleScroll();
+
+        window.addEventListener("scroll", handleScroll);
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+        };
+
+    }, []);
 
   return (
-    <div className="h-20 place-items-center flex place-content-between mx-20">
-        
+    <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md">
 
+      <div className="h-20 flex items-center justify-between mx-20">
+
+        {/* Logo */}
         <section>
-            
-            <h2 className="text-xl font-semibold text-button" >Visak.stuido</h2>
+          <h2 className="text-xl font-semibold text-button">
+            Visak.stuido
+          </h2>
         </section>
 
+        {/* Navigation */}
+        <section className="flex gap-6 border border-gray-300 px-4 py-2 rounded-2xl">
 
-        <section className="flex gap-6 border border-gray-300 px-4 px-auto py-2 rounded-2xl ">
-            {navItems.map((item) => (
-                <a  key={item} 
-                    href={`#${item.toLowerCase}`}
-                    onClick={() => setActive(item.toLowerCase())}
-                     className={`transition-colors duration-200 hover:text-button ${
-                        active === item.toLowerCase()
-                        ? "text-button font-bold text-lg"
-                        : "text-gray-600 text-lg font-semibold"
-            }`}
-                    >{item}</a>
-            ))}
+          {navLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setActive(item.href)}
+              className={`text-lg transition-colors duration-200 hover:text-button ${
+                active === item.href
+                  ? "text-button font-bold"
+                  : "text-gray-600 font-semibold"
+              }`}
+            >
+              {item.name}
+            </Link>
+          ))}
 
-
-         </section>
-
-        <section>
-            <Button icon= <Download className="size-5"/> text="Download CV" textColor="text-white" color="bg-button" width="20"/> 
-            
         </section>
 
-    </div>
-  )
+        {/* Download CV */}
+        <section>
+          <Button
+            icon={<Download className="size-5" />}
+            text="Download CV"
+            textColor="text-white"
+            color="bg-button"
+            width="20"
+          />
+        </section>
+
+      </div>
+
+    </header>
+  );
 }
