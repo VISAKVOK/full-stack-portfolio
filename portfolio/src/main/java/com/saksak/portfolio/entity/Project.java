@@ -21,8 +21,11 @@ public class Project {
     @Id
     private Long id;
     private String imageURL;
+    private String typesOfProject;
     private String projectName;
     private String description;
     private List<String> teachStack;
     private String githubURL;
+    private String liveDemo;
+
 }

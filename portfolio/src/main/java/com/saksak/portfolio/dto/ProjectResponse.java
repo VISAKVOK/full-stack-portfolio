@@ -4,11 +4,12 @@ import java.util.List;
 
 public record ProjectResponse(
 
-        Long id,
         String imageURL,
+        String typesOfProject,
         String projectName,
         String description,
         List<String>teachStack,
-        String githubURL
+        String githubURL,
+        String liveDemo
 ) {
 }

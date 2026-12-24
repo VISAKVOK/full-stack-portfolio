@@ -3,13 +3,12 @@ package com.saksak.portfolio.service.IMPL;
 import com.saksak.portfolio.dto.SocialLinkRequest;
 import com.saksak.portfolio.dto.SocialLinkResponse;
 import com.saksak.portfolio.entity.SocialLink;
+import com.saksak.portfolio.exception.ResourceNotFoundException;
 import com.saksak.portfolio.mapping.SocialLinkMapper;
 import com.saksak.portfolio.repository.SocialLinkRepository;
 import com.saksak.portfolio.service.SocialLinkService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -20,13 +19,12 @@ public class SocialLinkServiceIMPL implements SocialLinkService {
     private final SocialLinkMapper socialLinkMapper;
 
     @Override
-    public List<SocialLinkResponse> getAllSocialLink() {
+    public SocialLinkResponse getSocialLinkById(Long socialLinkId) {
 
-        return socialLinkRepository
-                .findAll()
-                .stream()
-                .map(socialLinkMapper::toResponse)
-                .toList();
+        SocialLink socialLink = socialLinkRepository.findById(socialLinkId)
+                .orElseThrow(() -> new ResourceNotFoundException("Link NOT FOUND!"));
+
+        return socialLinkMapper.toResponse(socialLink);
     }
 
     @Override

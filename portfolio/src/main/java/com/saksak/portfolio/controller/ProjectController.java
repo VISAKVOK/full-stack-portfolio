@@ -7,14 +7,10 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 
 @RequestMapping("/api/v1/project")
 @RestController
@@ -38,15 +34,6 @@ public class ProjectController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(projectService.postProject(request));
-    }
-
-    @PostMapping(value = "/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @Operation(summary = "Post project images")
-    public ResponseEntity<Map<String, String>> uploadProjectImage (
-            @PathVariable Long id, @RequestParam("file")MultipartFile file) throws IOException {
-
-        String imagesUrl = projectService.uploadProjectImage(id, file);
-        return ResponseEntity.ok(Map.of("imageURL", imagesUrl));
     }
 
 }

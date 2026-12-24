@@ -23,10 +23,10 @@ public class FormServiceIMPL implements FormService {
     public FormResponse postInformation(FormRequest request) {
 
 
-//        System.out.println("Name: " + request.name());
-//        System.out.println("Email: " + request.emailAddress());
-//        System.out.println("Subject: " + request.subject());
-//        System.out.println("Message: " + request.message());
+        System.out.println("Name: " + request.name());
+        System.out.println("Email: " + request.emailAddress());
+        System.out.println("Subject: " + request.subject());
+        System.out.println("Message: " + request.message());
 
         Form form = formMapper.toEntity(request);
         Form savedForm = formRepository.save(form);

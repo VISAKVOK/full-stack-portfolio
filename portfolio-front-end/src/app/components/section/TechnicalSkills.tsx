@@ -14,12 +14,25 @@ type Skill = {
 
 }
 
-export const skillIcons: Record<string, {icon: IconType; color: string}> = {
+const skillIcons: Record<string, {icon: IconType; color: string}> = {
 
-  java: {icon: FaJava,color: "#E76F00",},
-  docker: {icon: FaDocker,color: "#2496ED", },
-  springboot: {icon: SiSpringboot,color: "#6DB33F",},
-  flutter: { icon: SiFlutter, color: "#02569B",},
+    java: {
+    icon: FaJava,
+    color: "#E76F00",
+  },
+  docker: {
+    icon: FaDocker,
+    color: "#2496ED",
+  },
+  springboot: {
+    icon: SiSpringboot,
+    color: "#6DB33F",
+  },
+  flutter: {
+    icon: SiFlutter,
+    color: "#02569B",
+  },
+
   git: { icon: FaGitAlt, color: "#F05032" },
   github: { icon: FaGithub, color: "#181717" },
   dart: { icon: SiDart, color: "#0175C2" },
@@ -59,7 +72,6 @@ export default function TechnicalSkills() {
         } 
         catch(error) {
           console.error(error);
-          
         }
     
       }
@@ -67,11 +79,10 @@ export default function TechnicalSkills() {
     
       }, []);
 
-
   return (
-    <div className=" scroll-mt-16 py-20  page-container">
+    <div className=" scroll-mt-16  page-container">
 
-        <h2 className="text-3xl mb-10 text-center">Technical Skills</h2>
+        <h2 className="text-3xl mb-7 text-center">Technical Skills</h2>
 
         <section className="flex flex-wrap gap-4 justify-center mx-40">
 
@@ -80,8 +91,8 @@ export default function TechnicalSkills() {
               const Icon = item?.icon;
 
               return (
-                <section >
-                    <SkillButton  key={skill.id} name={skill.name} icon={Icon && <Icon size={24} color={item.color}/>}/>
+                <section>
+                    <SkillButton key={skill.id} name={skill.name} icon={Icon && <Icon size={24} color={item.color}/>}/>
                 </section>
               )
           })}
