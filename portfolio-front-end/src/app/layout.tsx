@@ -2,10 +2,19 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/nabar&footer/Navbar";
+import { Inter } from "next/font/google";
+import FooterSection from "./components/nabar&footer/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+
+// const geistSans = Geist({
+//   variable: "--font-geist-sans",
+//   subsets: ["latin"],
+// });
+
+const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -20,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} h-full antialiased`}>
 
 
         
@@ -28,10 +37,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <Navbar/>
          <main className="mx-auto max-w-7xl w-full flex-1 px-4 sm:px-6 lg:px-8">
+            
             {children}
          </main>
 
-
+        <FooterSection/>
       </body>
     
     

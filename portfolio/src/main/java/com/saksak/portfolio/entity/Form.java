@@ -18,9 +18,8 @@ public class Form {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     private Long id;
-    private String name;
+    private String fullName;
     private String emailAddress;
-    private String subject;
     private String message;
 
 }

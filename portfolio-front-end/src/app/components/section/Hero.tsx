@@ -13,8 +13,15 @@ export default function Hero() {
             <p className="text-lg mb-3 font-medium text-font-banner">Passionate developer focused on engineering modern web applications, designing resilient RESTful APIs, and crafting clean, maintainable digital experiences from end to end. </p>
             
             <section className="flex gap-3 ">
-                <Button color="bg-button" text="Explore my work " textColor="text-white" width="w-auto " />
-                <Button color="bg-none" text="Contact me " textColor="text-font-banner" width="w-auto" icon= <Send className="size-5"/> />
+                <a href="#projects">
+                    <Button color="bg-button" text="Explore my work " textColor="text-white" width="w-auto " />
+
+                </a>
+
+                <a href="#contact">
+                    <Button color="bg-none" text="Contact me " textColor="text-font-banner" width="w-auto" icon= <Send className="size-5"/> />
+
+                </a>
 
             </section>
         </section>

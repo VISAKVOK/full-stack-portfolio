@@ -11,7 +11,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RequestMapping("/api/v1/socal-links")
+import java.util.List;
+
+@RequestMapping("/api/v1/social-links")
 @RestController
 @RequiredArgsConstructor
 @Tag(name = "Social link")
@@ -20,11 +22,11 @@ public class SocialLinkController {
 
     private final SocialLinkService socialLinkService;
 
-    @Operation(summary = "Get link by ID")
-    @GetMapping("/{socialLinkId}")
-    public ResponseEntity<SocialLinkResponse> getSocialLinkById(@PathVariable Long socialLinkId){
+    @Operation(summary = "Get All link")
+    @GetMapping()
+    public ResponseEntity<List<SocialLinkResponse>> getAllSocialLink(){
 
-        return ResponseEntity.ok(socialLinkService.getSocialLinkById(socialLinkId));
+        return ResponseEntity.ok(socialLinkService.getAllSocialLink());
     }
 
     @Operation(summary = "Post social link")

@@ -2,9 +2,8 @@ package com.saksak.portfolio.dto;
 
 public record FormResponse (
 
-        String name,
+        String fullName,
         String emailAddress,
-        String subject,
         String message
 ){
 }

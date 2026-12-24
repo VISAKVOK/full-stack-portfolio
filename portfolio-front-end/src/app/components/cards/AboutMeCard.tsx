@@ -28,6 +28,8 @@ export default function AboutMeCard() {
             <Button width="w-full py-3 text-center " color="bg-button" text="Get In Touch" textColor="text-white"/>
         </section>   
 
+        
+
     </div>
   )
 }
