@@ -80,8 +80,9 @@ export default function TechnicalSkills() {
               const Icon = item?.icon;
 
               return (
-                <section >
-                    <SkillButton  key={skill.id} name={skill.name} icon={Icon && <Icon size={24} color={item.color}/>}/>
+                <section key={skill.id}>
+                    {/* <SkillButton  key={skill.id} name={skill.name} icon={Icon && <Icon size={24} color={item.color}/>}/> */}
+                    <SkillButton name={skill.name} icon={Icon && <Icon size={24} color={item.color}/>}/>
                 </section>
               )
           })}
