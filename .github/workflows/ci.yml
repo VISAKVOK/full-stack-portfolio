@@ -59,8 +59,19 @@ jobs:
 
       #Test and build application
       - name: Build and test Spring Boot
-        run: mvn -B clean verify
+        env:
+          # Database configuration for testing
+          SPRING_SQL_INIT_MODE: never
+          SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
 
+          # Cloudflare R2 configuration for testing
+          CLOUDFLARE_R2_ACCESSKEY: test-access-key
+          CLOUDFLARE_R2_SECRETKEY: test-secret-key
+          CLOUDFLARE_R2_ENDPOINT: https://example.invalid
+          CLOUDFLARE_R2_BUCKET: test-bucket
+          CLOUDFLARE_R2_PUBLICURL: https://example.invalid
+
+        run: mvn -B clean verify
 
   # ==========================
   # Frontend CI
@@ -92,6 +103,10 @@ jobs:
       # Install dependencies
       - name: Install dependencies
         run: npm ci
+
+      # Generate Next.js types 
+      - name: Generate Next.js types
+        run: npx next typegen
 
       #Check TypeScript
       - name: Check TypeScript
