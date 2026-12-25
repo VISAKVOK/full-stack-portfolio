@@ -59,6 +59,9 @@ jobs:
 
       #Test and build application
       - name: Build and test Spring Boot
+        env:
+          SPRING_SQL_INIT_MODE: never
+          SPRING_JPA_HIBERNATE_DDL_AUTO: create-drop
         run: mvn -B clean verify
 
 
