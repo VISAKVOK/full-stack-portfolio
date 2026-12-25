@@ -58,7 +58,6 @@ jobs:
           cache-dependency-path: portfolio/pom.xml
 
       #Test and build application
-      # Test and build Spring Boot
       - name: Build and test Spring Boot
         env:
           # Database configuration for testing
@@ -69,9 +68,10 @@ jobs:
           CLOUDFLARE_R2_ACCESSKEY: test-access-key
           CLOUDFLARE_R2_SECRETKEY: test-secret-key
           CLOUDFLARE_R2_ENDPOINT: https://example.invalid
+          CLOUDFLARE_R2_BUCKET: test-bucket
+          CLOUDFLARE_R2_PUBLICURL: https://example.invalid
 
         run: mvn -B clean verify
-
 
   # ==========================
   # Frontend CI
