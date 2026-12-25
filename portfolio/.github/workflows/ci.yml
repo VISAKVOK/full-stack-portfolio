@@ -1,0 +1,106 @@
+# Workflow = The entire automation process
+# Event    = Something that triggers a workflow
+# Job      = A group of related steps
+# Runner   = A machine that executes a job
+# Step     = An individual task inside a job
+# Action   = A reusable automation component
+# Uses     = Execute a reusable action
+# Run      = Execute a terminal command
+
+# Workflow name displayed inside github actions tab
+name: Portfolio CI
+
+#Trigger the workflow
+
+#Whenever you push code to either of these branches, GitHub automatically starts the workflow.
+on:
+  push:
+    branches:
+      - main
+      - full-stack-portfolio
+#Whenever someone opens or updates a pull request targeting main, CI runs as well.
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  # ==========================
+  # Backend CI
+  # ==========================
+
+  backend-ci:
+    name: Spring Boot CI
+    runs-on: ubuntu-latest
+
+#  This is particularly important because you have a monorepo.
+#  It tells GitHub Actions to execute shell commands inside your backend directory.
+#  It the same as you run command like this
+
+    #cd backend
+    #mvn clean verify
+    defaults:
+      run:
+        working-directory: ./portfolio
+
+    steps:
+      # Download repository
+      - name: Checkout Source code
+        uses: actions/checkout@v4
+
+      # Install Java
+      - name: Setup Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: portfolio/pom.xml
+
+      #Test and build application
+      - name: Build and test Spring Boot
+        run: mvn -B clean verify
+
+
+  # ==========================
+  # Frontend CI
+  # ==========================
+  frontend-ci:
+    name: Next.js CI
+    runs-on: ubuntu-latest
+
+    #cd frontend
+    #npm ci
+    #npm run build
+    defaults:
+      run:
+        working-directory: ./portfolio-front-end
+
+    steps:
+      # Download repository
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      #Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: portfolio-front-end/package-lock.json
+
+      # Install dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      #Check TypeScript
+      - name: Check TypeScript
+        run: npx tsc --noEmit
+
+      # Check Linting if configured
+      - name: Check lint
+        run: npm run lint --if-present
+
+      #Build frontend
+      - name: Build Next.js
+        run: npm run build
