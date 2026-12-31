@@ -54,9 +54,12 @@ export function CardImage({project}: ProjectCardProps) {
         </CardAction>   
       </CardHeader>
       <CardFooter>
-        <Button className="w-full bg-button text-lg" nativeButton={false} render={
-            <a href={project.githubURL} target="_blank" rel="noopener noreferrer"/>
-        }>View Project</Button>
+        
+        <Button className="w-full bg-button text-lg" asChild>
+          <a href={project.githubURL} target="_blank" rel="noopener noreferrer" >
+            View Project
+          </a>
+        </Button>
       </CardFooter>
 
       

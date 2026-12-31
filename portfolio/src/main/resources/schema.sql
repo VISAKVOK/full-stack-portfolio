@@ -1,7 +1,4 @@
 
-alter table "form-request" drop column email_addresses
-
-
 alter table "jouney-card" drop column date;
 
 alter table "feature-project" add column  icon_name varchar(255);

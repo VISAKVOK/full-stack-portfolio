@@ -35,7 +35,8 @@ export default function WorkTogether() {
 
         async function getSocialLink() {
             try {
-                const response = await fetch("http://localhost:8080/api/v1/social-links");
+                // const response = await fetch("http://localhost:8080/api/v1/social-links");
+                const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/social-links`);
                     
                 if(!response.ok){
                     throw new Error("Failed to fetch Link Cards!");
@@ -80,7 +81,10 @@ export default function WorkTogether() {
   return (
     
      <div className=" scroll-mt-16 py-16 page-container">
-        <h2 className="text-3xl mb-16 text-center">Let's Work Together</h2>
+        
+        <h2 className="text-3xl mb-16 text-center">
+            Let&apos;s Work Together
+        </h2>
         
         <section className="grid grid-cols-12 ">
             <section className="col-span-5">

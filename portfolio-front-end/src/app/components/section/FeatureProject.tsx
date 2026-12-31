@@ -14,7 +14,7 @@ export default function FeatureProject() {
       
       try {
         
-        const response = await fetch(`http://localhost:8080/api/v1/project`);
+        const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/project`);
         
         if(!response.ok){
             throw new Error("Fail to fetch get project!");

@@ -17,7 +17,8 @@ export function useSocialLinks() {
     async function getSocialLinks() {
       try {
         const response = await fetch(
-          "http://localhost:8080/api/v1/social-links"
+          // "http://localhost:8080/api/v1/social-links"
+          `${process.env.NEXT_PUBLIC_API_URL}/social-links`
         );
 
         if (!response.ok) {
