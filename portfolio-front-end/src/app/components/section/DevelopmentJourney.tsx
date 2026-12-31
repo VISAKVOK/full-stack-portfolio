@@ -28,7 +28,8 @@ export default function DevelopmentJourney() {
     async function getJourneyCard() {
       try {
         const response = await fetch(
-          "http://localhost:8080/api/v1/journey-card"
+          // "http://localhost:8080/api/v1/journey-card"
+          `${process.env.NEXT_PUBLIC_API_URL}/journey-card`
         );
 
         if (!response.ok) {

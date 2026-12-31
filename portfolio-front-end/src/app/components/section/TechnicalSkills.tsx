@@ -46,7 +46,8 @@ export default function TechnicalSkills() {
 
     async function getSkills() {
         try {
-          const response = await fetch("http://localhost:8080/api/v1/skill");
+          // const response = await fetch("http://localhost:8080/api/v1/skill");
+          const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/skill`);
     
           if(!response.ok){
               throw new Error("Failed to fetch skill end point!");
